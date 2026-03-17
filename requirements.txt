@@ -1,0 +1,13 @@
+flask
+flask-cors
+werkzeug
+opencv-python
+numpy
+pytesseract
+Pillow
+sentence-transformers
+nltk
+scikit-learn
+torch
+transformers
+pytest

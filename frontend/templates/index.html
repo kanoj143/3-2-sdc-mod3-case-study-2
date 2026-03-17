@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Exam Evaluation System | Smart Grading</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="glass-bg"></div>
+    <div class="container">
+        <header class="hero">
+            <div class="hero-content">
+                <span class="badge">Next-Gen Evaluation</span>
+                <h1>AI Exam <span>Evaluator</span></h1>
+                <p>Harnessing Deep Learning for accurate, fair, and instant handwritten answer grading.</p>
+            </div>
+        </header>
+
+        <main class="grid-layout">
+            <section class="card upload-card" id="upload-section">
+                <div class="card-header">
+                    <div class="icon-circle">📤</div>
+                    <h2>Exam Paper Upload</h2>
+                </div>
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="fileInput" multiple accept="image/*,.pdf">
+                    <label for="fileInput" class="upload-label">
+                        <div class="upload-pulse">
+                            <span class="upload-icon">✦</span>
+                        </div>
+                        <span class="primary-text">Refine your files here</span>
+                        <span class="secondary-text">Supported: JPG, PNG, PDF</span>
+                    </label>
+                </div>
+                <div class="file-list" id="fileList"></div>
+            </section>
+
+            <section class="card config-card">
+                <div class="card-header">
+                    <div class="icon-circle">🔑</div>
+                    <h2>Answer Key Configuration</h2>
+                </div>
+                <div class="answer-key-input">
+                    <textarea id="answerKey" placeholder="Paste model answers here... (One answer per line)"></textarea>
+                    <div class="score-inputs" id="scoreInputs"></div>
+                </div>
+                <button id="createAnswerKeyBtn" class="btn btn-secondary">Initialize Score Mapping</button>
+            </section>
+
+            <section class="card info-card">
+                <div class="card-header">
+                    <div class="icon-circle">👤</div>
+                    <h2>Credentials</h2>
+                </div>
+                <div class="student-info-form">
+                    <div class="input-group">
+                        <label>Student Name</label>
+                        <input type="text" id="studentName" placeholder="e.g. John Doe">
+                    </div>
+                    <div class="input-group">
+                        <label>Enrollment ID</label>
+                        <input type="text" id="studentId" placeholder="e.g. ST-2024-001">
+                    </div>
+                    <div class="input-group">
+                        <label>Examination</label>
+                        <input type="text" id="examName" placeholder="e.g. Final Term CS101">
+                    </div>
+                </div>
+            </section>
+
+            <section class="action-card">
+                <button id="evaluateBtn" class="btn btn-primary main-action">
+                    <span class="btn-text">Run AI Evaluation</span>
+                    <span class="btn-sparkle">✨</span>
+                </button>
+                <div class="loading" id="loading" style="display: none;">
+                    <div class="dna-spinner">
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                    <p>Analyzing Neural Patterns...</p>
+                </div>
+            </section>
+
+            <section class="results-section card" id="results" style="display: none;">
+                <div class="card-header">
+                    <div class="icon-circle">📊</div>
+                    <h2>Performance Analysis</h2>
+                </div>
+                <div class="summary-grid">
+                    <div class="summary-node" id="summary-score">
+                        <span class="node-label">Total Score</span>
+                        <span class="node-value" id="val-score">-/-</span>
+                    </div>
+                    <div class="summary-node highlight" id="summary-percent">
+                        <span class="node-label">Accuracy</span>
+                        <span class="node-value" id="val-percent">0%</span>
+                    </div>
+                    <div class="summary-node" id="summary-grade">
+                        <span class="node-label">Grade</span>
+                        <span class="node-value" id="val-grade">-</span>
+                    </div>
+                </div>
+                
+                <div class="tab-container">
+                    <div class="tab-headers">
+                        <button class="tab-btn active" data-tab="question-view">Breakdown</button>
+                        <button class="tab-btn" data-tab="text-view">OCR Raw</button>
+                    </div>
+                    <div class="tab-content">
+                        <div id="questionResults" class="tab-pane active"></div>
+                        <div id="extractedText" class="tab-pane"></div>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="downloadJsonBtn" class="btn btn-outline">Export JSON</button>
+                    <button id="downloadCsvBtn" class="btn btn-outline">Export CSV</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

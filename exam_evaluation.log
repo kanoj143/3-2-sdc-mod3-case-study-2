@@ -1,0 +1,7 @@
+2026-03-17 11:10:26,729 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-03-17 11:10:26,730 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-03-17 11:10:27,118 - werkzeug - INFO - 127.0.0.1 - - [17/Mar/2026 11:10:27] "GET / HTTP/1.1" 200 -
+2026-03-17 11:10:27,389 - werkzeug - INFO - 127.0.0.1 - - [17/Mar/2026 11:10:27] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-03-17 11:10:27,464 - werkzeug - INFO - 127.0.0.1 - - [17/Mar/2026 11:10:27] "GET /static/js/script.js HTTP/1.1" 200 -
+2026-03-17 11:10:28,192 - werkzeug - INFO - 127.0.0.1 - - [17/Mar/2026 11:10:28] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
